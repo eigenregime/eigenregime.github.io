@@ -1,0 +1,1213 @@
+/* El color dice en qué clima está el mercado. Lo demás es neutro. */
+:root {
+  color-scheme: light;
+  --plane: #ffffff;
+  --sunken: #f3f3f3;
+  --ink: #191919;
+  --ink-2: #5c5c5c;
+  --grid: #e2e2e2;
+  --hairline: rgba(11, 11, 11, 0.14);
+  --series-1: #257de0;
+  --series-2: #f47230;
+
+  /* Marcas pequeñas: los mismos tonos que la aplicación */
+  --calm: #0aac23;
+  --transition: #fbb315;
+  --fragile: #f18a59;
+  --breakdown: #dc3c3d;
+
+  /* Fondos a toda pantalla, siempre con tinta negra encima */
+  --field-calm: #3fbf5f;
+  --field-transition: #fbbf33;
+  --field-fragile: #f18a59;
+  --field-breakdown: #e9595a;
+  --field-ink: #0b0b0b;
+
+  --display: "Segoe UI Variable Display", "SF Pro Display", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --text: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plane: #0e0e0e;
+    --sunken: #1b1b1b;
+    --ink: #efefef;
+    --ink-2: #a6a6a6;
+    --grid: #303030;
+    --hairline: rgba(255, 255, 255, 0.16);
+    --series-1: #338ced;
+    --series-2: #e76624;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font: 400 1.125rem/1.55 var(--text);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+p {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+canvas,
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--field-ink);
+  color: #fff;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Portada ------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(9rem, 1fr) auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--field, var(--field-calm));
+  color: var(--field-ink);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 1.25rem;
+  font-size: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  font-weight: 650;
+  font-size: 1.125rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav nav a {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.motion {
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.motion:hover {
+  background: var(--field-ink);
+  border-color: var(--field-ink);
+  color: #fff;
+}
+
+.hero-text {
+  padding-top: clamp(1.5rem, 5vh, 4rem);
+}
+
+h1 {
+  max-width: 12ch;
+  font-size: clamp(2.2rem, min(11.4vw, 15vh), 7.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.hero-text p {
+  margin-top: clamp(1.5rem, 4.5vh, 2.75rem);
+  max-width: 54ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+/* El lienzo ocupa el hueco que queda y nunca lo agranda */
+.fill {
+  position: relative;
+  min-height: 0;
+}
+
+.fill canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dial {
+  padding-bottom: clamp(1.25rem, 4vh, 2.5rem);
+}
+
+.dial label {
+  font-weight: 650;
+}
+
+.dial-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.dial p {
+  min-height: 1.55em;
+}
+
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  background: none;
+  cursor: grab;
+}
+
+input[type="range"]:active {
+  cursor: grabbing;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--field-ink);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  background: var(--field-ink);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  margin-top: calc((3px - 2rem) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--field-ink);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--field-ink);
+}
+
+/* Piezas comunes ------------------------------------------------------ */
+
+.block {
+  padding-block: clamp(4.5rem, 11vw, 9rem);
+}
+
+.block + .block {
+  padding-top: 0;
+}
+
+.lead p,
+.split h2 + p,
+.split p + p {
+  margin-top: 1.25rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.choice button,
+.action {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: none;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.choice button:hover {
+  background: var(--sunken);
+}
+
+.choice button[aria-pressed="true"],
+.action {
+  background: var(--ink);
+  color: var(--plane);
+}
+
+.action {
+  margin-top: 2rem;
+}
+
+.action:hover {
+  background: var(--ink-2);
+  border-color: var(--ink-2);
+}
+
+.status {
+  margin-top: 1rem;
+  min-height: 3.1em;
+  color: var(--ink-2);
+}
+
+.note {
+  margin-top: 2.5rem;
+  color: var(--ink-2);
+}
+
+/* Cestas -------------------------------------------------------------- */
+
+.scene {
+  border-radius: 10px;
+  padding: 1rem 1rem 1.25rem;
+  background: var(--field, var(--field-calm));
+  color: var(--field-ink);
+}
+
+.scene svg {
+  width: 100%;
+  height: auto;
+}
+
+.beam {
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.floor {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.rope {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.basket .string,
+.basket .handle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.basket .bowl {
+  fill: currentColor;
+}
+
+.basket .weave {
+  fill: none;
+  stroke: var(--field, var(--field-calm));
+  stroke-width: 2;
+}
+
+.basket .egg {
+  fill: #fff;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.basket-names {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 0.75rem;
+  padding-inline: 4%;
+  text-align: center;
+  font-size: clamp(0.8125rem, 1.3vw, 1rem);
+  font-weight: 600;
+}
+
+/* Medidores ----------------------------------------------------------- */
+
+.measure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+.measure h3 + p {
+  margin-top: 0.75rem;
+  color: var(--ink-2);
+}
+
+.meters {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.meters > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.meters > div::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+  background:
+    linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / calc(var(--fill, 1) * var(--value, 0%))
+      100%,
+    var(--grid);
+  transition: background-size 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.meters dt {
+  font-weight: 600;
+}
+
+.meters dt span {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.meters dd {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Los cuatro climas --------------------------------------------------- */
+
+.climates-intro p {
+  margin-top: 1.25rem;
+}
+
+.block + .climates .climates-intro {
+  padding-top: 0;
+}
+
+.climates-intro {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.stage {
+  color: var(--field-ink);
+}
+
+.climate-texts article {
+  padding-block: 3.5rem;
+}
+
+.stage h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font-size: clamp(3.25rem, 11vw, 9rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.stage h3 svg {
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  fill: currentColor;
+}
+
+.stage article p {
+  margin-top: clamp(1.25rem, 3.5vh, 2.25rem);
+  max-width: 46ch;
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.climate-steps,
+.stage .fill {
+  display: none;
+}
+
+/* Sin movimiento, cada clima es una franja de su color */
+.stage article {
+  position: relative;
+  isolation: isolate;
+}
+
+.stage article::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -50vw;
+  background: var(--band);
+}
+
+.climates {
+  overflow-x: clip;
+}
+
+article[data-climate="0"] {
+  --band: var(--field-calm);
+}
+article[data-climate="1"] {
+  --band: var(--field-transition);
+}
+article[data-climate="2"] {
+  --band: var(--field-fragile);
+}
+article[data-climate="3"] {
+  --band: var(--field-breakdown);
+}
+
+/* Con movimiento, un escenario fijo que cambia al bajar */
+.is-live .track {
+  height: 460vh;
+}
+
+.is-live .stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100svh;
+  background: var(--field, var(--field-calm));
+}
+
+.is-live .climate-texts {
+  display: grid;
+  padding-top: clamp(2rem, 7vh, 5rem);
+}
+
+.is-live .stage article {
+  grid-area: 1 / 1;
+  padding-block: 0;
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.3s,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.is-live .stage article::before {
+  content: none;
+}
+
+.is-live .stage article.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.is-live .stage .fill {
+  display: block;
+}
+
+.is-live .climate-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+}
+
+.climate-steps button {
+  padding: 0.75rem 0;
+  border: 0;
+  border-top: 3px solid rgba(11, 11, 11, 0.25);
+  background: none;
+  text-align: left;
+  font-size: clamp(0.8125rem, 1.4vw, 1.0625rem);
+}
+
+.climate-steps button:hover {
+  border-top-color: rgba(11, 11, 11, 0.6);
+}
+
+.climate-steps button[aria-current] {
+  border-top-color: currentColor;
+  font-weight: 650;
+}
+
+/* Historia ------------------------------------------------------------ */
+
+.lanes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 1rem;
+  margin-top: 1rem;
+}
+
+.lane-names {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  font-size: clamp(0.8125rem, 1.2vw, 1rem);
+}
+
+.lane-names li {
+  display: flex;
+  align-items: center;
+}
+
+.lane-plot {
+  position: relative;
+  height: clamp(13rem, 26vw, 20rem);
+}
+
+.lane-plot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.lane-plot .rule {
+  fill: var(--sunken);
+}
+
+.lane-plot .run {
+  transition: opacity 0.35s;
+}
+
+.lane-plot .run[data-lane="0"] {
+  fill: var(--calm);
+}
+.lane-plot .run[data-lane="1"] {
+  fill: var(--transition);
+}
+.lane-plot .run[data-lane="2"] {
+  fill: var(--fragile);
+}
+.lane-plot .run[data-lane="3"] {
+  fill: var(--breakdown);
+}
+
+.lane-plot .run.is-dim {
+  opacity: 0.16;
+}
+
+/* El margen negativo deja ver lo que sobresale por arriba */
+.will-draw {
+  clip-path: inset(-1rem 100% -1rem 0);
+}
+
+.will-draw.is-drawn {
+  clip-path: inset(-1rem 0 -1rem 0);
+  transition: clip-path 2.2s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.lane-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  z-index: 2;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--plane);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tip strong {
+  display: block;
+}
+
+.lane-axis {
+  position: relative;
+  grid-column: 2;
+  height: 2rem;
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.lane-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.lane-axis span:first-child {
+  transform: none;
+}
+
+.table {
+  margin-top: 1.25rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.table summary {
+  width: fit-content;
+  color: var(--ink-2);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+#year-table {
+  width: 100%;
+  max-width: 44rem;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#year-table caption {
+  padding-bottom: 0.75rem;
+  text-align: left;
+  color: var(--ink-2);
+}
+
+#year-table th,
+#year-table td {
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: right;
+}
+
+#year-table th:first-child {
+  text-align: left;
+}
+
+/* Cómo funciona ------------------------------------------------------- */
+
+#flow {
+  width: 100%;
+  height: clamp(13rem, 27vw, 22rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps h3::before {
+  content: counter(step) ". ";
+}
+
+.steps p {
+  margin-top: 0.4rem;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+}
+
+/* Herramientas -------------------------------------------------------- */
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 6vw, 6rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.tool > p {
+  margin-top: 0.75rem;
+  color: var(--ink-2);
+}
+
+#replay-text {
+  min-height: 3.1em;
+}
+
+.tool .choice {
+  margin-top: 1.25rem;
+}
+
+.legend {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1rem;
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.45em;
+  border-radius: 2px;
+  background: var(--key);
+}
+
+.key-money {
+  --key: var(--series-1);
+}
+.key-risk {
+  --key: var(--series-2);
+}
+
+.bars,
+.bars tbody {
+  display: block;
+  width: 100%;
+}
+
+.bars tbody tr {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 1rem;
+  margin-top: 1.1rem;
+}
+
+.bars th[scope="row"] {
+  grid-row: 1 / 3;
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.bars td {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  grid-column: 2;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.bars td::before {
+  content: "";
+  flex: none;
+  /* 55 % es el valor más alto: ocupa casi todo el ancho y deja sitio a la cifra */
+  width: max(2px, calc(var(--value) * 1.45% * var(--fill, 1)));
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--series-1);
+  transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bars td + td::before {
+  background: var(--series-2);
+}
+
+.replay {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.replay-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -0.7em;
+  text-align: right;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.replay-plot {
+  position: relative;
+  height: 15rem;
+  background: repeating-linear-gradient(
+    var(--grid) 0 1px,
+    transparent 1px calc((100% - 1px) / 4)
+  );
+}
+
+.replay-plot svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#replay-line {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.replay-dates {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+/* Prohibido mirar el futuro ------------------------------------------- */
+
+.shock {
+  padding: 1.5rem;
+  border-radius: 10px;
+  background: var(--sunken);
+}
+
+.shock-plot {
+  position: relative;
+  height: clamp(12rem, 22vw, 17rem);
+}
+
+.shock-plot::before {
+  content: "";
+  position: absolute;
+  left: 75%;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--ink-2);
+}
+
+.shock-plot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.shock-plot path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#shock-future {
+  stroke: var(--breakdown);
+}
+
+.shock-today,
+.shock-tomorrow {
+  position: absolute;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.shock-today {
+  right: calc(25% + 0.6rem);
+  top: 0;
+}
+
+.shock-tomorrow {
+  right: calc(25% + 0.6rem);
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.3s 0.25s;
+}
+
+.is-shocked .shock-tomorrow {
+  opacity: 1;
+}
+
+.shock figcaption {
+  display: grid;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.shock figcaption strong {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.shock:not(.is-shocked) figcaption strong {
+  color: var(--ink-2);
+}
+
+.shock small {
+  margin-top: 0.25rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+/* Estado y preguntas -------------------------------------------------- */
+
+.progress {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.progress > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.progress dt {
+  font-weight: 650;
+}
+
+.progress dd {
+  max-width: 60ch;
+}
+
+.faq {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.2rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  flex: none;
+  width: 1em;
+  text-align: center;
+  font-weight: 400;
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq p {
+  padding-bottom: 1.5rem;
+  color: var(--ink-2);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-block: 2.5rem 3rem;
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+
+footer strong {
+  color: var(--ink);
+}
+
+footer a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+/* Pantallas estrechas ------------------------------------------------- */
+
+@media (max-width: 64rem) {
+  .nav nav {
+    display: none;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 52rem) {
+  .split,
+  .measure,
+  .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .progress > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  .nav {
+    gap: 1rem;
+  }
+
+  /* Solo se oculta a la vista: el lector de pantalla lee la frase entera */
+  .motion .wide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .choice button {
+    padding-inline: 0.7rem;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .bars tbody tr {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+
+  .lanes {
+    gap: 0 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

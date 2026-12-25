@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EigenRegime: un barómetro para los mercados</title>
+    <meta
+      name="description"
+      content="EigenRegime mide cada día si los mercados están tranquilos o si se están tensando. Explicado sin tecnicismos."
+    />
+    <!-- La página se comparte por enlace. Quita esta línea para que salga en los buscadores. -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#3fbf5f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="EigenRegime: un barómetro para los mercados" />
+    <meta
+      property="og:description"
+      content="Mide cada día si los mercados están tranquilos o si se están tensando."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#por-que">Saltar al contenido</a>
+
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <header class="nav wrap">
+        <a class="brand" href="#inicio">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M5 21.5h22" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2" />
+            <circle cx="8" cy="7" r="3" fill="currentColor" />
+            <circle cx="14" cy="15" r="3" fill="currentColor" />
+            <circle cx="20" cy="25" r="2.1" fill="currentColor" opacity=".55" />
+            <circle cx="26" cy="27" r="2.1" fill="currentColor" opacity=".55" />
+          </svg>
+          EigenRegime
+        </a>
+        <nav aria-label="Secciones">
+          <a href="#por-que">Por qué</a>
+          <a href="#climas">Los cuatro climas</a>
+          <a href="#historia">25 años</a>
+          <a href="#como">Cómo funciona</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+        <button class="motion" id="motion" type="button" hidden>
+          <span id="motion-verb">Pausar</span> <span class="wide">animaciones</span>
+        </button>
+      </header>
+
+      <div class="hero-text wrap">
+        <h1 id="titulo">Un barómetro para&nbsp;los&nbsp;mercados</h1>
+        <p>
+          Un barómetro no adivina si lloverá el domingo: mide la presión. EigenRegime hace lo mismo
+          con la bolsa, los bonos, el oro o el petróleo. Mide si el mercado está tranquilo o si se
+          está tensando.
+        </p>
+      </div>
+
+      <div class="fill"><canvas id="hero-threads" aria-hidden="true"></canvas></div>
+
+      <div class="dial wrap">
+        <label for="tension">Sube la tensión del mercado</label>
+        <div class="dial-row">
+          <span aria-hidden="true">Calma</span>
+          <input id="tension" type="range" min="0" max="100" value="0" />
+          <span aria-hidden="true">Crisis</span>
+        </div>
+        <p id="tension-text">
+          Cada línea es una inversión distinta. En calma, cada una va a su aire.
+        </p>
+      </div>
+    </section>
+
+    <main>
+      <section class="block wrap" id="por-que">
+        <div class="split">
+          <div>
+            <h2>Repartir los huevos en varias cestas funciona. Hasta que se caen todas a la vez.</h2>
+            <p>
+              Quien invierte reparte su dinero: algo de bolsa, algo de bonos, algo de oro. Si una
+              cesta se cae, las demás aguantan. El problema es que, en las crisis, las cestas se
+              atan unas a otras.
+            </p>
+            <div class="choice" role="group" aria-label="Tipo de día">
+              <button type="button" data-baskets="0" aria-pressed="true">Un día normal</button>
+              <button type="button" data-baskets="1" aria-pressed="false">Una crisis</button>
+            </div>
+            <p class="status" id="baskets-text" aria-live="polite">
+              Se cae una cesta. Las otras cuatro aguantan.
+            </p>
+          </div>
+          <figure class="scene" id="baskets">
+            <svg
+              viewBox="0 0 600 370"
+              role="img"
+              aria-label="Cinco cestas con huevos colgadas de una viga. En un día normal cae una cada vez; en una crisis, atadas por una cuerda, caen todas juntas."
+            >
+              <line x1="24" y1="20" x2="576" y2="20" class="beam" />
+              <line x1="24" y1="350" x2="576" y2="350" class="floor" />
+              <path id="basket-rope" class="rope" d="" />
+              <g id="basket-list"></g>
+            </svg>
+            <ul class="basket-names" aria-hidden="true">
+              <li>Bolsa</li>
+              <li>Bonos</li>
+              <li>Oro</li>
+              <li>Petróleo</li>
+              <li>Dólar</li>
+            </ul>
+          </figure>
+        </div>
+
+        <div class="measure">
+          <div>
+            <h3>No es una forma de hablar: se puede medir</h3>
+            <p>
+              Son 21 inversiones distintas en tres momentos, con los seis meses anteriores a cada
+              uno. La barra dice cuánto de su movimiento lo explica una sola fuerza común. Cuanto más
+              larga, menos sirve repartir.
+            </p>
+          </div>
+          <dl class="meters" id="meters">
+            <div>
+              <dt>Junio de 2017 <span>meses tranquilos</span></dt>
+              <dd data-coupling="2017-06-15">34&nbsp;%</dd>
+            </div>
+            <div>
+              <dt>Octubre de 2008 <span>crisis financiera</span></dt>
+              <dd data-coupling="2008-10-15">54&nbsp;%</dd>
+            </div>
+            <div>
+              <dt>Marzo de 2020 <span>pandemia</span></dt>
+              <dd data-coupling="2020-03-20">61&nbsp;%</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="climates" id="climas" aria-labelledby="climas-titulo">
+        <div class="block wrap climates-intro">
+          <h2 id="climas-titulo">El mercado tiene cuatro climas</h2>
+          <p>
+            EigenRegime pone nombre a cada día según dos cosas: cuánto se mueven los precios y
+            cuánto se mueven juntos. Fíjate en la bolsa y en los bonos.
+          </p>
+        </div>
+        <div class="track" id="climates-track">
+          <div class="stage" id="climates-stage">
+            <div class="climate-texts wrap">
+              <article data-climate="0" class="is-active">
+                <h3>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /></svg>
+                  Calma
+                </h3>
+                <p>
+                  <strong>Cielo despejado.</strong> Los precios se mueven poco y cada inversión va
+                  por su lado. Repartir el dinero protege.
+                </p>
+              </article>
+              <article data-climate="1">
+                <h3>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l11 11-11 11L1 12z" /></svg>
+                  Transición
+                </h3>
+                <p>
+                  <strong>Se levanta viento.</strong> O los precios se agitan, o las inversiones
+                  empiezan a ir de la mano. Todavía no pasan las dos cosas a la vez.
+                </p>
+              </article>
+              <article data-climate="2">
+                <h3>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l11 20H1z" /></svg>
+                  Frágil
+                </h3>
+                <p>
+                  <strong>Tormenta.</strong> Los precios dan bandazos y un golpe en un sitio se
+                  contagia al resto. Los bonos, eso sí, suelen amortiguar la caída.
+                </p>
+              </article>
+              <article data-climate="3">
+                <h3>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7.4 1h9.2L23 7.4v9.2L16.6 23H7.4L1 16.6V7.4z" />
+                  </svg>
+                  Ruptura
+                </h3>
+                <p>
+                  <strong>Falla el airbag.</strong> Los bonos, que suelen amortiguar el golpe, caen
+                  a la vez que la bolsa. Pasó en 2022.
+                </p>
+              </article>
+            </div>
+            <div class="fill"><canvas id="climate-threads" aria-hidden="true"></canvas></div>
+            <div class="climate-steps wrap" role="group" aria-label="Ir a un clima">
+              <button type="button" data-goto="0" aria-current="step">Calma</button>
+              <button type="button" data-goto="1">Transición</button>
+              <button type="button" data-goto="2">Frágil</button>
+              <button type="button" data-goto="3">Ruptura</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block wrap" id="historia">
+        <div class="lead">
+          <h2>Veinticinco años de mercado, mes a mes</h2>
+          <p>
+            Cada marca es un mes, colocado en el clima que más días dominó. Es lo que el barómetro
+            mide con datos reales, no una predicción.
+          </p>
+        </div>
+        <div class="choice" role="group" aria-label="Destacar un periodo" id="history-choice">
+          <button type="button" data-year="" aria-pressed="true">Todo</button>
+          <button type="button" data-year="2008" aria-pressed="false">2008</button>
+          <button type="button" data-year="2017" aria-pressed="false">2017</button>
+          <button type="button" data-year="2020" aria-pressed="false">2020</button>
+          <button type="button" data-year="2022" aria-pressed="false">2022</button>
+        </div>
+        <p class="status" id="history-text" aria-live="polite">
+          Los tramos largos de calma se rompen de golpe. Pulsa un año para verlo de cerca.
+        </p>
+        <div class="lanes" id="lanes">
+          <ul class="lane-names" aria-hidden="true">
+            <li>Ruptura</li>
+            <li>Frágil</li>
+            <li>Transición</li>
+            <li>Calma</li>
+          </ul>
+          <div class="lane-plot" id="lane-plot">
+            <svg
+              id="lane-svg"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label="Clima dominante de cada mes desde julio de 2001 hasta diciembre de 2026. La tabla de debajo tiene los datos por año."
+            ></svg>
+            <div class="lane-cursor" id="lane-cursor" hidden></div>
+            <div class="tip" id="lane-tip" hidden></div>
+          </div>
+          <div class="lane-axis" id="lane-axis" aria-hidden="true"></div>
+        </div>
+        <details class="table">
+          <summary>Ver los datos por año</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Datos por año">
+            <table id="year-table">
+              <caption>
+                Porcentaje de días de cada año en cada clima. 2001 empieza en julio.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Año</th>
+                  <th scope="col">Calma</th>
+                  <th scope="col">Transición</th>
+                  <th scope="col">Frágil</th>
+                  <th scope="col">Ruptura</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="block wrap" id="como">
+        <div class="lead">
+          <h2>Cómo pasa del ruido a un aviso</h2>
+          <p>Entran 33 señales del mercado y salen tres respuestas. Por el camino hay cuatro pasos.</p>
+        </div>
+        <canvas
+          id="flow"
+          role="img"
+          aria-label="Muchas líneas nerviosas entran por la izquierda, un filtro deja pasar cuatro, se juntan en un punto y de él salen tres: una semana, un mes y un trimestre."
+        ></canvas>
+        <ol class="steps">
+          <li>
+            <h3>Mira</h3>
+            <p>Recoge 33 señales: bolsas de varios países, deuda, oro, petróleo, dólar.</p>
+          </li>
+          <li>
+            <h3>Limpia</h3>
+            <p>Casi todo lo que se mueve en un día es ruido. Un filtro matemático lo aparta.</p>
+          </li>
+          <li>
+            <h3>Reconoce</h3>
+            <p>
+              Una inteligencia artificial compara los últimos seis meses con lo que ha aprendido de
+              más de veinte años de mercado.
+            </p>
+          </li>
+          <li>
+            <h3>Avisa</h3>
+            <p>Da la probabilidad de cada clima a una semana, a un mes y a un trimestre.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block wrap" id="para-que">
+        <div class="lead">
+          <h2>Para qué sirve a una persona con ahorros</h2>
+          <p>
+            Dos herramientas ya construidas, con una cartera de muestra. Las cifras son reales; la
+            cartera, inventada.
+          </p>
+        </div>
+        <div class="tools">
+          <div class="tool">
+            <h3>Ver dónde se esconde el riesgo</h3>
+            <p>
+              El dinero y el riesgo no están en el mismo sitio. Aquí, la deuda pública es una quinta
+              parte del dinero y casi nada del riesgo.
+            </p>
+            <p class="legend">
+              <span class="key-money">Dinero</span> <span class="key-risk">Riesgo que aporta</span>
+            </p>
+            <table class="bars" id="bars">
+              <caption class="sr">Peso de cada inversión y riesgo que aporta</caption>
+              <thead class="sr">
+                <tr>
+                  <th scope="col">Inversión</th>
+                  <th scope="col">Dinero</th>
+                  <th scope="col">Riesgo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Bolsa de EE.&nbsp;UU.</th>
+                  <td data-value="45">45&nbsp;%</td>
+                  <td data-value="55">55&nbsp;%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tecnológicas</th>
+                  <td data-value="15">15&nbsp;%</td>
+                  <td data-value="26">26&nbsp;%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Oro</th>
+                  <td data-value="13">13&nbsp;%</td>
+                  <td data-value="17">17&nbsp;%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Deuda de empresas</th>
+                  <td data-value="7">7&nbsp;%</td>
+                  <td data-value="1">1&nbsp;%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Deuda pública</th>
+                  <td data-value="20">20&nbsp;%</td>
+                  <td data-value="0">0&nbsp;%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tool">
+            <h3>Revivir una crisis</h3>
+            <p id="replay-text" aria-live="polite">
+              Entre octubre de 2007 y marzo de 2009, esa misma cartera habría perdido hasta un
+              33&nbsp;%.
+            </p>
+            <div class="choice" role="group" aria-label="Crisis" id="replay-choice">
+              <button type="button" data-crisis="gfc" aria-pressed="true">2008</button>
+              <button type="button" data-crisis="covid" aria-pressed="false">2020</button>
+              <button type="button" data-crisis="rates" aria-pressed="false">2022</button>
+            </div>
+            <div class="replay">
+              <div class="replay-scale" aria-hidden="true">
+                <span>0&nbsp;%</span><span>−10&nbsp;%</span><span>−20&nbsp;%</span
+                ><span>−30&nbsp;%</span><span>−40&nbsp;%</span>
+              </div>
+              <div class="replay-plot" id="replay-plot">
+                <svg
+                  id="replay-svg"
+                  viewBox="0 0 100 40"
+                  preserveAspectRatio="none"
+                  role="img"
+                  aria-label="Evolución de la cartera de muestra durante la crisis elegida"
+                >
+                  <path id="replay-line" d="" />
+                </svg>
+                <div class="lane-cursor" id="replay-cursor" hidden></div>
+                <div class="tip" id="replay-tip" hidden></div>
+              </div>
+              <div class="replay-dates" aria-hidden="true">
+                <span id="replay-from"></span><span id="replay-to"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          Hay también un radar con el clima del día, un boletín y una conexión para asistentes de IA.
+        </p>
+      </section>
+
+      <section class="block wrap" id="sin-trampas">
+        <div class="split">
+          <div>
+            <h2>Prohibido mirar el futuro</h2>
+            <p>
+              El error más común al probar un sistema así es dejar que vea, sin querer, datos que
+              aún no existían. Entonces brilla con el pasado y falla en la vida real.
+            </p>
+            <p>
+              Por eso pasa un examen automático: se inventa un desplome para mañana y se comprueba
+              que la lectura de hoy no se mueve ni un decimal.
+            </p>
+            <button class="action" id="shock" type="button">Provocar un desplome mañana</button>
+          </div>
+          <figure class="shock" id="shock-figure">
+            <div class="shock-plot">
+              <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
+                <path id="shock-past" d="" />
+                <path id="shock-future" d="" />
+              </svg>
+              <span class="shock-today">Hoy</span>
+              <span class="shock-tomorrow">Mañana, −50&nbsp;%</span>
+            </div>
+            <figcaption>
+              <span>Cambio en la lectura de hoy</span>
+              <strong id="shock-result" aria-live="polite">Pulsa el botón</strong>
+              <small>Dibujo de una prueba que el proyecto pasa de verdad.</small>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block wrap" id="estado">
+        <div class="lead">
+          <h2>En qué punto está</h2>
+          <p>Todavía no hay un resultado final, así que esta página no promete ninguno.</p>
+        </div>
+        <dl class="progress">
+          <div>
+            <dt>Hecho</dt>
+            <dd>
+              El barómetro de los cuatro climas, los datos desde el año 2000, la web, las dos
+              herramientas y el boletín.
+            </dd>
+          </div>
+          <div>
+            <dt>En marcha</dt>
+            <dd>
+              La prueba de laboratorio: soltar a la inteligencia artificial en un mercado inventado,
+              del que se conoce la respuesta, y ver si la encuentra.
+            </dd>
+          </div>
+          <div>
+            <dt>Pendiente</dt>
+            <dd>
+              El examen de verdad: comparar sus avisos, año a año desde 2008, con otras formas de
+              controlar el riesgo.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="block wrap" id="preguntas">
+        <h2>Preguntas que hace todo el mundo</h2>
+        <div class="faq">
+          <details>
+            <summary>¿Predice si la bolsa va a subir?</summary>
+            <p>
+              No, y no lo intenta. Adivinar el precio de mañana es casi imposible. El riesgo es otra
+              cosa: las épocas tranquilas y las agitadas suelen durar, y eso sí deja rastro.
+            </p>
+          </details>
+          <details>
+            <summary>¿Me dice qué comprar o vender?</summary>
+            <p>
+              No. Enseña cuánto riesgo hay y dónde está. Qué hacer con esa información es decisión de
+              cada persona o de su asesor.
+            </p>
+          </details>
+          <details>
+            <summary>¿Puede equivocarse?</summary>
+            <p>
+              Sí. Grandes crisis hay muy pocas, y con tan pocos ejemplos nadie puede estar seguro de
+              cómo será la próxima. Por eso habla de probabilidades y no de certezas.
+            </p>
+          </details>
+          <details>
+            <summary>¿Quién decide qué es «calma» y qué es «frágil»?</summary>
+            <p>
+              Una regla fija, igual para todos los días. Compara cuánto se mueven los precios, y
+              cuánto se mueven juntos, con lo que era normal hasta ese momento.
+            </p>
+          </details>
+          <details>
+            <summary>¿De dónde salen los datos?</summary>
+            <p>
+              De Yahoo Finance y de la Reserva Federal de San Luis, en Estados Unidos. Esta página
+              llega hasta el 24 de diciembre de 2026 y no se actualiza sola.
+            </p>
+          </details>
+          <details>
+            <summary>¿Qué significa el nombre?</summary>
+            <p>
+              «Eigen» es «propio» en alemán. En matemáticas da nombre a las fuerzas principales que
+              mueven un conjunto. «Regime» es la etapa que atraviesa el mercado, lo que aquí llamamos
+              clima.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>
+        <strong>EigenRegime</strong> mide riesgo. No es asesoramiento de inversión ni una
+        recomendación de compra o venta.
+      </p>
+      <a href="#inicio">Volver arriba</a>
+    </footer>
+  </body>
+</html>
