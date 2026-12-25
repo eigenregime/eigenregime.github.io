@@ -749,6 +749,25 @@
     });
   }
 
+  // Vídeo ---------------------------------------------------------------------------
+
+  /** El botón grande sustituye a los controles hasta que se pulsa. Sin JavaScript, quedan los controles. */
+  function clip() {
+    const video = $("#clip");
+    const button = $("#play");
+    video.controls = false;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      button.hidden = true;
+      video.controls = true;
+      video.focus();
+      video.play().catch(() => {}); // el fallo de carga lo cuenta el evento «error»
+    });
+    video.addEventListener("error", () => {
+      $("#clip-error").textContent = "No se ha podido cargar el vídeo. Puedes leer el diálogo.";
+    });
+  }
+
   // Pausa ---------------------------------------------------------------------------
 
   function motion() {
@@ -767,6 +786,7 @@
 
   motion();
   hero();
+  clip();
   baskets();
   meters();
   climates();

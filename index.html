@@ -39,6 +39,7 @@
           EigenRegime
         </a>
         <nav aria-label="Secciones">
+          <a href="#video">Vídeo</a>
           <a href="#por-que">Por qué</a>
           <a href="#climas">Los cuatro climas</a>
           <a href="#historia">25 años</a>
@@ -76,6 +77,113 @@
     </section>
 
     <main>
+      <section class="block wrap" id="video">
+        <div class="split">
+          <div>
+            <h2>Un huevo lo explica en un minuto</h2>
+            <p>
+              Benedicto es un huevo y vive en una cesta, así que las crisis le preocupan. La Doctora
+              Borrasca le cuenta qué hace EigenRegime y si funciona.
+            </p>
+            <details class="table">
+              <summary>Leer el diálogo</summary>
+              <dl class="script">
+                <div>
+                  <dt>Benedicto</dt>
+                  <dd>
+                    ¡Doctora Borrasca! ¡Me han metido en una cesta! ¡Y soy un huevo!
+                  </dd>
+                </div>
+                <div>
+                  <dt>Doctora Borrasca</dt>
+                  <dd>
+                    Tranquilo, Benedicto. Hay cinco cestas: bolsa, bonos, oro, petróleo y dólar. Si se cae
+                    una, aguantan las demás.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Benedicto</dt>
+                  <dd>
+                    ¿Y si se caen todas a la vez?
+                  </dd>
+                </div>
+                <div>
+                  <dt>Doctora Borrasca</dt>
+                  <dd>
+                    Eso se llama crisis. En las crisis, todo se mueve junto. Y se puede medir: 34&nbsp;%
+                    en un año tranquilo, 61&nbsp;% en la pandemia.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Benedicto</dt>
+                  <dd>
+                    ¿Y quién vigila eso?
+                  </dd>
+                </div>
+                <div>
+                  <dt>Doctora Borrasca</dt>
+                  <dd>
+                    EigenRegime, un barómetro para los mercados. Mira 33 señales, aparta el ruido y una
+                    inteligencia artificial reconoce el clima. Calma. Transición. Frágil. Y ruptura.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Benedicto</dt>
+                  <dd>
+                    ¿Ruptura? ¡Que soy un huevo! ¿Y me dice qué comprar?
+                  </dd>
+                </div>
+                <div>
+                  <dt>Doctora Borrasca</dt>
+                  <dd>
+                    No. Mide la presión y da la probabilidad de cada clima a una semana, un mes y tres
+                    meses.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Benedicto</dt>
+                  <dd>
+                    ¿Y funciona?
+                  </dd>
+                </div>
+                <div>
+                  <dt>Doctora Borrasca</dt>
+                  <dd>
+                    A medias: suele ver venir las tormentas, pero no supera a métodos más sencillos.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Benedicto</dt>
+                  <dd>
+                    Vale. Pero yo me pongo casco.
+                  </dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+          <div class="player">
+            <video
+              id="clip"
+              src="video.mp4"
+              poster="video.jpg"
+              width="720"
+              height="1280"
+              preload="none"
+              playsinline
+              controls
+              aria-label="EigenRegime en un minuto, con voz y subtítulos en español"
+            ></video>
+            <button class="play" id="play" type="button" hidden>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M6 3l15 9-15 9z" fill="currentColor" />
+              </svg>
+              Ver el vídeo
+            </button>
+            <p class="player-error" id="clip-error" role="status"></p>
+          </div>
+        </div>
+      </section>
+
       <section class="block wrap" id="por-que">
         <div class="split">
           <div>

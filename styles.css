@@ -379,6 +379,75 @@ input[type="range"]::-moz-range-thumb {
   color: var(--ink-2);
 }
 
+/* Vídeo --------------------------------------------------------------- */
+
+/* Vertical y entero en pantalla, salvo en un móvil apaisado: ahí manda el ancho mínimo */
+.player {
+  position: relative;
+  place-self: start center; /* no se mueve al abrir el diálogo */
+  width: min(100%, 23rem, max(15rem, 80vh * 9 / 16));
+}
+
+.player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 10px;
+  background: var(--field-calm);
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--field-ink);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.play[hidden] {
+  display: none;
+}
+
+.play:hover {
+  background: #333;
+}
+
+.play:focus-visible {
+  outline-color: #fff;
+}
+
+.player-error:not(:empty) {
+  margin-top: 0.75rem;
+  color: var(--ink-2);
+}
+
+.script {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.script dt {
+  font-weight: 650;
+}
+
+.script dd {
+  max-width: 60ch;
+  color: var(--ink-2);
+}
+
 /* Cestas -------------------------------------------------------------- */
 
 .scene {
