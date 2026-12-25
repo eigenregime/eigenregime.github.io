@@ -43,6 +43,7 @@
           <a href="#climas">Los cuatro climas</a>
           <a href="#historia">25 años</a>
           <a href="#como">Cómo funciona</a>
+          <a href="#resultados">Resultados</a>
           <a href="#preguntas">Preguntas</a>
         </nav>
         <button class="motion" id="motion" type="button" hidden>
@@ -425,34 +426,139 @@
         </div>
       </section>
 
-      <section class="block wrap" id="estado">
+      <section class="block wrap" id="resultados">
         <div class="lead">
-          <h2>En qué punto está</h2>
-          <p>Todavía no hay un resultado final, así que esta página no promete ninguno.</p>
+          <h2>El resultado: protege, pero no supera a un método más sencillo</h2>
+          <p>
+            EigenRegime se ha examinado año a año, de 2008 a 2026, decidiendo siempre solo con datos
+            anteriores. La nota para aprobar se fijó antes de ver los resultados, y no la ha
+            alcanzado.
+          </p>
         </div>
+        <table class="results" id="results">
+          <caption class="sr">Peor caída y ganancia anual de cuatro formas de invertir</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">Forma de invertir</span></th>
+              <th scope="col">Peor caída</th>
+              <th scope="col">Ganancia al año</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cartera clásica <span>60&nbsp;% bolsa y 40&nbsp;% bonos</span></th>
+              <td data-value="31.2">31,2&nbsp;%</td>
+              <td data-value="8.3">8,3&nbsp;%</td>
+            </tr>
+            <tr>
+              <th scope="row">Reparto equilibrado <span>sin avisos de ningún tipo</span></th>
+              <td data-value="10.4">10,4&nbsp;%</td>
+              <td data-value="4.0">4,0&nbsp;%</td>
+            </tr>
+            <tr>
+              <th scope="row">EigenRegime sin IA <span>solo el barómetro</span></th>
+              <td data-value="8.1">8,1&nbsp;%</td>
+              <td data-value="2.9">2,9&nbsp;%</td>
+            </tr>
+            <tr class="is-own">
+              <th scope="row">EigenRegime <span>barómetro con IA</span></th>
+              <td data-value="8.4">8,4&nbsp;%</td>
+              <td data-value="2.9">2,9&nbsp;%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="source">
+          Simulación con datos pasados, de enero de 2008 a diciembre de 2026, con los costes de
+          comprar y vender descontados. No garantiza nada sobre el futuro.
+        </p>
+        <details class="table">
+          <summary>Ver los seis métodos comparados</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Los seis métodos comparados">
+            <table class="figures">
+              <caption>
+                La última columna divide la ganancia anual entre la peor caída: cuanto más alta,
+                mejor. Para aprobar había que superar en ella a los cuatro primeros, entre otras
+                condiciones.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Método</th>
+                  <th scope="col">Peor caída</th>
+                  <th scope="col">Ganancia al año</th>
+                  <th scope="col">Ganancia por caída</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Cartera clásica</th>
+                  <td>31,2&nbsp;%</td>
+                  <td>8,3&nbsp;%</td>
+                  <td>0,26</td>
+                </tr>
+                <tr>
+                  <th scope="row">Reparto equilibrado</th>
+                  <td>10,4&nbsp;%</td>
+                  <td>4,0&nbsp;%</td>
+                  <td>0,39</td>
+                </tr>
+                <tr>
+                  <th scope="row">Método estadístico clásico</th>
+                  <td>8,6&nbsp;%</td>
+                  <td>2,9&nbsp;%</td>
+                  <td>0,34</td>
+                </tr>
+                <tr>
+                  <th scope="row">IA que predice precios</th>
+                  <td>15,4&nbsp;%</td>
+                  <td>0,9&nbsp;%</td>
+                  <td>0,06</td>
+                </tr>
+                <tr>
+                  <th scope="row">EigenRegime sin IA</th>
+                  <td>8,1&nbsp;%</td>
+                  <td>2,9&nbsp;%</td>
+                  <td>0,36</td>
+                </tr>
+                <tr>
+                  <th scope="row">EigenRegime</th>
+                  <td>8,4&nbsp;%</td>
+                  <td>2,9&nbsp;%</td>
+                  <td>0,35</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
         <dl class="progress">
           <div>
-            <dt>Hecho</dt>
+            <dt>Funciona</dt>
             <dd>
-              El barómetro de los cuatro climas, los datos desde el año 2000, la web, las dos
-              herramientas y el boletín.
+              <strong>El aviso.</strong> Entre un día al que siguió un mes frágil y otro al que no,
+              acierta cuál es cuál 79 de cada 100 veces. A cara o cruz serían 50. Un método
+              estadístico clásico se queda cerca, con 77.
             </dd>
           </div>
           <div>
-            <dt>En marcha</dt>
+            <dt>Funciona a medias</dt>
             <dd>
-              La prueba de laboratorio: soltar a la inteligencia artificial en un mercado inventado,
-              del que se conoce la respuesta, y ver si la encuentra.
+              <strong>La protección.</strong> En su peor momento perdió mucho menos que la cartera
+              clásica, pero también ganó mucho menos. El reparto equilibrado, más simple, ganó más por
+              cada punto de caída.
             </dd>
           </div>
           <div>
-            <dt>Pendiente</dt>
+            <dt>No funciona</dt>
             <dd>
-              El examen de verdad: comparar sus avisos, año a año desde 2008, con otras formas de
-              controlar el riesgo.
+              <strong>La inteligencia artificial.</strong> Sin ella sale prácticamente lo mismo. En
+              un mercado inventado con un solo clima encontró la respuesta. Cuando el clima cambiaba,
+              se quedó corta.
             </dd>
           </div>
         </dl>
+        <p class="verdict">
+          EigenRegime sirve para ver el riesgo, no para ganar más que otros. Y no se ha retocado para
+          que apruebe: hacerlo con las respuestas delante sería, otra vez, mirar el futuro.
+        </p>
       </section>
 
       <section class="block wrap" id="preguntas">
@@ -463,6 +569,13 @@
             <p>
               No, y no lo intenta. Adivinar el precio de mañana es casi imposible. El riesgo es otra
               cosa: las épocas tranquilas y las agitadas suelen durar, y eso sí deja rastro.
+            </p>
+          </details>
+          <details>
+            <summary>Si no gana a lo sencillo, ¿para qué sirve?</summary>
+            <p>
+              Para saber dónde se está. El clima de cada día, el reparto del riesgo en una cartera y
+              lo que habría pasado en otras crisis se miden, no se predicen, y eso sigue siendo útil.
             </p>
           </details>
           <details>

@@ -6,6 +6,7 @@
   --ink: #191919;
   --ink-2: #5c5c5c;
   --grid: #e2e2e2;
+  --axis: #b0b0b0;
   --hairline: rgba(11, 11, 11, 0.14);
   --series-1: #257de0;
   --series-2: #f47230;
@@ -37,6 +38,7 @@
     --ink: #efefef;
     --ink-2: #a6a6a6;
     --grid: #303030;
+    --axis: #626262;
     --hairline: rgba(255, 255, 255, 0.16);
     --series-1: #338ced;
     --series-2: #e76624;
@@ -775,7 +777,8 @@ summary {
   overflow-x: auto;
 }
 
-#year-table {
+#year-table,
+.figures {
   width: 100%;
   max-width: 44rem;
   margin-top: 1rem;
@@ -784,20 +787,24 @@ summary {
   font-variant-numeric: tabular-nums;
 }
 
-#year-table caption {
+#year-table caption,
+.figures caption {
   padding-bottom: 0.75rem;
   text-align: left;
   color: var(--ink-2);
 }
 
 #year-table th,
-#year-table td {
+#year-table td,
+.figures th,
+.figures td {
   padding: 0.4rem 0.75rem 0.4rem 0;
   border-bottom: 1px solid var(--hairline);
   text-align: right;
 }
 
-#year-table th:first-child {
+#year-table th:first-child,
+.figures th:first-child {
   text-align: left;
 }
 
@@ -1061,7 +1068,95 @@ summary {
   font-size: 0.9375rem;
 }
 
-/* Estado y preguntas -------------------------------------------------- */
+/* Resultados y preguntas ---------------------------------------------- */
+
+.results,
+.results thead,
+.results tbody {
+  display: block;
+  width: 100%;
+}
+
+.results {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.results tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 0.5rem 2.5rem;
+  padding-block: 0.9rem;
+}
+
+.results tbody tr {
+  border-top: 1px solid var(--hairline);
+}
+
+.results th {
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+}
+
+.results thead th {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.results tbody th span {
+  display: block;
+  color: var(--ink-2);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.results td {
+  --max: 31.2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Cada columna tiene su escala: una caída y una ganancia anual no se comparan */
+.results td + td {
+  --max: 8.3;
+}
+
+.results td::before {
+  content: "";
+  flex: none;
+  /* 4.25rem es el sitio de la cifra, también en pantallas estrechas */
+  width: calc(var(--value) / var(--max) * (100% - 4.25rem) * var(--fill, 1));
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+  background: var(--axis);
+  transition: width 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.results .is-own td::before {
+  background: var(--series-1);
+}
+
+.source {
+  margin-top: 1rem;
+  max-width: 75ch;
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+
+.verdict {
+  margin-top: 2.5rem;
+  max-width: 34em;
+  font-family: var(--display);
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
 
 .progress {
   margin-top: 2.5rem;
@@ -1146,11 +1241,13 @@ footer a {
 
 /* Pantallas estrechas ------------------------------------------------- */
 
-@media (max-width: 64rem) {
+@media (max-width: 74rem) {
   .nav nav {
     display: none;
   }
+}
 
+@media (max-width: 64rem) {
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1165,6 +1262,20 @@ footer a {
 
   .progress > div {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .results tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1rem;
+  }
+
+  .results tbody th {
+    grid-column: 1 / -1;
+  }
+
+  /* La cabecera vacía no ocupa sitio en la rejilla de dos columnas */
+  .results thead th:first-child {
+    position: absolute;
   }
 }
 

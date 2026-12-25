@@ -314,8 +314,11 @@
       value.parentElement.style.setProperty("--value", `${share}%`);
     }
     grow($("#meters"));
-    for (const cell of $$("#bars td")) cell.style.setProperty("--value", cell.dataset.value);
+    for (const cell of $$("#bars td, #results td")) {
+      cell.style.setProperty("--value", cell.dataset.value);
+    }
     grow($("#bars"));
+    grow($("#results"));
   }
 
   // Los cuatro climas -------------------------------------------------------
